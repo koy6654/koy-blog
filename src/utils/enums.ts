@@ -5,6 +5,7 @@ export enum MdxFiles {
   // FRONTEND
   MDX_TUTORIAL = '001-mdx-tutorial',
   USER_RESOURCE_USAGE = '002-user-resource-usage',
+  NEXTJS_RENDERING_COMMUNICATION = '003-nextjs-rendering-communication',
 
   // BACKEND
   NODEJS_FUNCTION_OVERLOADING = '001-nodejs-function-overloading',
@@ -18,7 +19,7 @@ export enum MdxFiles {
   PSQL_SLOW_QUERY_01 = '009-psql-slow-query-01',
   PSQL_SLOW_QUERY_02 = '010-psql-slow-query-02',
   PSQL_SLOW_QUERY_03 = '011-psql-slow-query-03',
-  MONOREPO_TO_POLYREPO = '012-monorepo-to-polyrepo',
+  MONOREPO_TO_POLYREPO = '012-nodejs-monorepo-to-polyrepo',
   KAFKA_FOR_MSA = '013-nodejs-kafka-for-msa',
 
   // INFRA

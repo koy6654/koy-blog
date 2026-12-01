@@ -7,7 +7,7 @@ description: 'Node.js 환경에서 Signature, Implementation의 개념을 익히
 
 # [Node.js] Function Overloading의 개념 및 활용
 
-프로젝트를 진행하던 도중 이미 여러 곳에서 사용 중이던 함수에 매개 변수를 추가해야할 상황이 발생했습니다.<br />
+프로젝트를 진행하던 도중 이미 여러 곳에서 사용 중이던 함수에 매개 변수를 추가해야 할 상황이 발생했습니다.<br />
 이럴 때 유지보수나 확장성을 고려하여 개발하는 방법으로 Function Overloading을 활용할 수 있습니다.<br />
 이번 포스팅에서는 Function Overloading을 살펴보기 전에, 함수를 구성하는 Signature와 Implementation에 대해 먼저 이해하고, 이를 기반으로 Function Overloading에 대해 다뤄보겠습니다.
 
@@ -60,10 +60,10 @@ test(1, 2);  // 결과: 3
 test(1, 2, 3);  // 결과: 6
 ```
 
-- `Signature #1`: 인자 `a`를 숫자로 받고, 숫자 타입 값을 반환하는 경우를 정의합니다.
-- `Signature #2`: 인자 `a, b`를 숫자로 받고, 숫자 타입 값을 반환하는 경우를 정의합니다.
-- `Signature #3`: 인자 `a, b, c`를 모두 숫자로 받고, 숫자 타입 값을 반환하는 경우를 정의합니다.
-- `Implementation`: 실제 코드 로직을 넣어 함수를 구현합니다.
+- **Signature #1**: 인자 `a`를 숫자로 받고, 숫자 타입 값을 반환하는 경우를 정의합니다.
+- **Signature #2**: 인자 `a, b`를 숫자로 받고, 숫자 타입 값을 반환하는 경우를 정의합니다.
+- **Signature #3**: 인자 `a, b, c`를 모두 숫자로 받고, 숫자 타입 값을 반환하는 경우를 정의합니다.
+- **Implementation**: 실제 코드 로직을 넣어 함수를 구현합니다.
 
 ---
 
@@ -87,13 +87,13 @@ test(1, 2, 3);  // 결과: 6
 
 그런데 왜 굳이 Signature를 사용하여 Function Overloading으로 구현할까요?<br />
 
-***이유는 타입스크립트가 매개변수의 조합에 따라 함수를 정확하게 구분할 수 있도록 돕기 위함입니다.***
+**이유는 타입스크립트가 매개변수의 조합에 따라 함수를 정확하게 구분할 수 있도록 돕기 위함입니다.**
 <br />
 <br />
 #### 에러 발생 가능 케이스
 
 Signature, Implementation 개념을 모르고 Function overloading을 단순히 구현해보려 했을 때 마주쳤던 에러입니다.<br />
-```
+```markdown
 This overload signature is not compatible with its implementation signature.ts(2394)
 ```
 위 에러는 Signature, Implementation의 로직이 맞지 않는 상태를 의미하며, 아래 예제 코드와 같이 Implementation이 빠졌을 때 발생합니다.

@@ -7,7 +7,7 @@ description: 'Node.js에서 잘못된 싱글톤 패턴을 사용하다가 RangeE
 
 # [Node.js] 잘못된 싱글톤 패턴으로 발생한 RangeError 해결하기
 
-Node.js 환경에서 잘못된 싱글톤 패턴 코드를 방치하고 서비스 코드에서 사용하던 중, 순환 참조로 인해 ***RangeError: Maximum call stack size exceeded*** 에러를 만나게 되었습니다. 
+Node.js 환경에서 잘못된 싱글톤 패턴 코드를 방치하고 서비스 코드에서 사용하던 중, 순환 참조로 인해 `RangeError: Maximum call stack size exceeded` 에러를 만나게 되었습니다. 
 따라서 해당 에러의 원인을 분석해보고 임시로 해결해보고자 합니다.
 
 ---
@@ -19,7 +19,7 @@ Node.js 환경에서 잘못된 싱글톤 패턴 코드를 방치하고 서비스
 
 <br />
 #### 의존성 주입
-의존성 주입(DI)란 객체 간의 의존성을 외부에서 주입하는 디자인 패턴입니다.<br />
+의존성 주입(DI)이란 객체 간의 의존성을 외부에서 주입하는 디자인 패턴입니다.<br />
 즉, 객체가 자신이 필요한 의존 객체를 직접 생성하는 것이 아니라, 외부에서 해당 객체를 생성하여 주입해주는 방식입니다.<br />
 이 방식은 객체 간의 결합도를 낮추고, 테스트 용이성과 유연성을 높이는 데 도움을 줍니다.
 
@@ -27,7 +27,7 @@ Node.js 환경에서 잘못된 싱글톤 패턴 코드를 방치하고 서비스
 
 ## 잘못된 싱글톤 패턴 클래스의 사용 예제
 실제로 사용되었던 싱글톤 패턴 클래스 예제입니다.<br />
-모든 클래스는 아래와 같은 구조로 설계되어있으며, ***getInstance*** 메서드를 살펴보면 클래스 인스턴스를 어떻게 사용하고 싶은지 의도는 파악할 수 있습니다.
+모든 클래스는 아래와 같은 구조로 설계되어있으며, `getInstance` 메서드를 살펴보면 클래스 인스턴스를 어떻게 사용하고 싶은지 의도는 파악할 수 있습니다.
 ```typescript
 export default class Repository {
     private static instance: Repository;
@@ -48,8 +48,8 @@ export default class Repository {
 }
 ```
 <br />
-하지만 의도와는 다르게 ***getInstance*** 메서드를 제일 상위 코드에서 선언하여 DI로 주입하는 방식을 사용하지 않고,
-아래와 같이 ***Repository*** 클래스가 필요한 모든 곳에서 클래스 인스턴스를 각각 생성하여 잘못된 형태로 사용하고 있었습니다.<br />
+하지만 의도와는 다르게 `getInstance` 메서드를 제일 상위 코드에서 선언하여 DI로 주입하는 방식을 사용하지 않고,
+아래와 같이 `Repository` 클래스가 필요한 모든 곳에서 클래스 인스턴스를 각각 생성하여 잘못된 형태로 사용하고 있었습니다.<br />
 이에 따라 기존에 사용하던 DI 주입 방식과 잘못된 싱글톤 패턴 사용이 겹쳐 다음과 같이 혼란스러운 형식의 코드들이 양산되었습니다.
 ```typescript
 import FirstRepository from '/path/first/repository';
@@ -86,7 +86,7 @@ export default class CommonRepository {
 ```
 <br />
 
-그러던 중 누군가에 의해 아래와 같이 모든 레포지토리 클래스가 모인 ***SingletonRepository***가 탄생하였고, 레거시 코드 중 많은 곳에서 해당 클래스를 사용중이였습니다.
+그러던 중 누군가에 의해 아래와 같이 모든 레포지토리 클래스가 모인 `SingletonRepository`가 탄생하였고, 레거시 코드 중 많은 곳에서 해당 클래스를 사용 중이었습니다.
 ```typescript
 import FirstRepository from '/path/first/repository';
 import SecondRepository from '/path/some/repository';
@@ -123,7 +123,7 @@ export {SingletonRepository};
 ```
 
 <br />
-이에 따라 추가 서비스 개발이 필요했던 저는 기존 방식대로 ***SingletonRepository***를 사용하여 아래와 같이 새로운 ***Controller*** 와 ***Service*** 를 생성하게 되었습니다.
+이에 따라 추가 서비스 개발이 필요했던 저는 기존 방식대로 `SingletonRepository`를 사용하여 아래와 같이 새로운 `Controller` 와 `Service` 를 생성하게 되었습니다.
 ```typescript
 import {CommonRepository} from '/path/common/repository';
 
@@ -166,7 +166,7 @@ export default class NewService {
 }
 ```
 <br />
-이 상태에서 레거시 비즈니스 로직에 의해 ***CommonRepository*** 에서 ***NewService*** 서비스 로직을 사용해야할 상황이 발생하게 되었습니다.
+이 상태에서 레거시 비즈니스 로직에 의해 `CommonRepository` 에서 `NewService` 서비스 로직을 사용해야할 상황이 발생하게 되었습니다.
 ```typescript
 import FirstRepository from '/path/first/repository';
 import SecondRepository from '/path/some/repository';
@@ -204,7 +204,7 @@ export default class CommonRepository {
 }
 ```
 <br />
-***당연스럽게도 위의 코드는 RangeError: Maximum call stack size exceeded 에러와 함께 터져버리게 되었습니다.***
+**당연스럽게도 위의 코드는 `RangeError: Maximum call stack size exceeded` 에러와 함께 터져버리게 되었습니다.**
 
 ---
 
@@ -212,7 +212,7 @@ export default class CommonRepository {
 
 #### RangeError: Maximum call stack size exceeded 란
 자바스크립트에서 함수가 호출될 때 현재 실행 상태가 콜스택에 추가되는데, 함수의 처리가 늦거나 완료되지 못하고 콜스택이 가득 찼을 때 해당 에러가 발생하게 됩니다. 주로 함수의 무한 재귀 호출 또는 순환 참조 등의 이유로 발생하며, 제 경우에는 순환 참조에 의해 발생했던 것으로 보입니다.
-![range_error.png](/images/003-nodejs-wrong-singleton.png)
+![003-nodejs-wrong-singleton.png](/images/003-nodejs-wrong-singleton.png)
 <br />
 
 #### 간단한 재현
@@ -261,5 +261,5 @@ module.exports = (router: Router) => {
 
 <br />
 #### 서비스 코드 개선
-차후 ***inversify*** 라이브러리를 사용하여, 모든 것을 정상적인 싱글톤 패턴으로 구현완료 했습니다. 이 과정은 추후 포스팅에서 더 자세히 다뤄보겠습니다.
+차후 `inversify` 라이브러리를 사용하여, 모든 것을 정상적인 싱글톤 패턴으로 구현완료 했습니다. 이 과정은 추후 포스팅에서 더 자세히 다뤄보겠습니다.
 

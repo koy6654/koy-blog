@@ -58,7 +58,7 @@ DB Tier는 데이터를 저장하고 관리하는 계층입니다.
 ## AWS 3-Tier 아키텍처 구축해보기
 
 앞서 살펴본 개념을 바탕으로, AWS에서 3-Tier 아키텍처를 실제로 구현해보겠습니다.<br />
-요청 흐름을 도식화 시키면 아래와 같습니다.
+요청 흐름을 도식화하면 아래와 같습니다.
 
 ```bash
 ┌─────────────────────────────────────────┐
@@ -93,7 +93,7 @@ VPC를 생성할 때는 IPv4 CIDR 블록을 지정하여 해당 VPC에서 사용
 <br />
 *IPv4 CIDR 은 `[네트워크의 시작 주소]/[서브넷 마스크]` 형식으로 표현되며, 예를 들어 `10.255.0.0/16`은 `10.255.0.0 ~ 10.255.255.255` 까지의 IP 주소 범위를 사용할 수 있음을 나타냅니다.*
 <br />
-![1.png](/images/004-aws-3tier-architecture-1.png)
+![004-aws-3tier-architecture-1.png](/images/004-aws-3tier-architecture-1.png)
 <br />
 | **이름 태그** | IPv4 CIDR 블록 | IPv4 CIDR | IPv6 CIDR 블록 |
 | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ ALB는 AWS에서 제공하는 HTTP·HTTPS 로드 밸런서로, 여러 인스턴�
 
 따라서 Subnet을 생성할 때는 ALB 구성과 고가용성을 고려하여 최소 2개 이상의 AZ에 Subnet을 구성하는 것을 권장하기에, 다음과 같이 Tier 별로 2개씩 Subnet을 생성해보겠습니다.
 
-![2.png](/images/004-aws-3tier-architecture-2.png)
+![004-aws-3tier-architecture-2.png](/images/004-aws-3tier-architecture-2.png)
 <br />
 **Public Subnet (Web Tier)**
 
@@ -145,24 +145,24 @@ ALB는 AWS에서 제공하는 HTTP·HTTPS 로드 밸런서로, 여러 인스턴�
 
 **3-1. 인터넷 게이트웨이 생성**
 
-![3.png](/images/004-aws-3tier-architecture-3.png)
+![004-aws-3tier-architecture-3.png](/images/004-aws-3tier-architecture-3.png)
 <br />
 
 **3-2. 인터넷 게이트웨이 설정 - VPC에 연결**
 
-`생성된 IGW 클릭 - 작업 - VPC에 연결 클릭`
+생성된 IGW를 선택한 뒤 **작업 > VPC에 연결**을 클릭합니다.
 <br />
 
 **3-3. 라우팅 테이블 생성**
 
-![4.png](/images/004-aws-3tier-architecture-4.png)
+![004-aws-3tier-architecture-4.png](/images/004-aws-3tier-architecture-4.png)
 <br />
 
 **3-4. 라우팅 테이블 설정 - IGW 연결**
 
-`생성된 라우팅 테이블 클릭 - 라우팅 - 라우팅 편집 - 라우팅 추가`
+생성된 라우팅 테이블을 선택한 뒤 **라우팅 > 라우팅 편집 > 라우팅 추가**를 클릭합니다.
 
-![5.png](/images/004-aws-3tier-architecture-5.png)
+![004-aws-3tier-architecture-5.png](/images/004-aws-3tier-architecture-5.png)
 
 | Destination | Target | 설명 |
 | --- | --- | --- |
@@ -175,16 +175,16 @@ ALB는 AWS에서 제공하는 HTTP·HTTPS 로드 밸런서로, 여러 인스턴�
 
 **3-5. 라우팅 테이블 설정 - 서브넷 연결**
 
-`생성된 라우팅 테이블 클릭 - 서브넷 연결 - 명시적 서브넷 연결 - 서브넷 연결 편집`
+생성된 라우팅 테이블을 선택한 뒤 **서브넷 연결 > 명시적 서브넷 연결 > 서브넷 연결 편집**을 클릭합니다.
 
-![6.png](/images/004-aws-3tier-architecture-6.png)
+![004-aws-3tier-architecture-6.png](/images/004-aws-3tier-architecture-6.png)
 <br /><br />
 
 #### 4. NAT 게이트웨이, 라우팅 테이블 구성
 
 NAT 게이트웨이는 AWS에서 제공하는 관리형 네트워크 주소 변환 서비스로, Private Subnet이 외부 인터넷과 통신할 수 있도록 하는 중간 관문 역할을 합니다.
 
-`IGW가 Public Subnet과 외부 간의 양방향 통신을 허용`하는 관문이라면, `NAT 게이트웨이는 Private Subnet과 외부 간의 아웃바운드 통신만 허용`하는 단방향 관문입니다.
+**IGW가 Public Subnet과 외부 간의 양방향 통신을 허용**하는 관문이라면, **NAT 게이트웨이는 Private Subnet과 외부 간의 아웃바운드 통신만 허용**하는 단방향 관문입니다.
 
 이제 개념을 정리했으니, NAT 게이트웨이를 Public Subnet에 생성하고, Private Subnet 인스턴스의 아웃바운드 인터넷 트래픽을 중계하도록 구성해보겠습니다.
 <br />
@@ -193,7 +193,7 @@ NAT 게이트웨이는 AWS에서 제공하는 관리형 네트워크 주소 변�
 
 NAT 게이트웨이에 할당하기 위한 Elastic IP를 생성합니다.
 
-![7.png](/images/004-aws-3tier-architecture-7.png)
+![004-aws-3tier-architecture-7.png](/images/004-aws-3tier-architecture-7.png)
 
 | 태그 키 | 태그 값 |
 | --- | --- |
@@ -203,7 +203,7 @@ NAT 게이트웨이에 할당하기 위한 Elastic IP를 생성합니다.
 
 **4-2. NAT 게이트웨이 생성**
 
-![8.png](/images/004-aws-3tier-architecture-8.png)
+![004-aws-3tier-architecture-8.png](/images/004-aws-3tier-architecture-8.png)
 
 | 이름 | 서브넷 | 연결 유형 | 탄력적 IP 할당 ID |
 | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ NAT 게이트웨이에 할당하기 위한 Elastic IP를 생성합니다.
 
 AZ별로 2개 생성
 
-![9.png](/images/004-aws-3tier-architecture-9.png)
+![004-aws-3tier-architecture-9.png](/images/004-aws-3tier-architecture-9.png)
 
 | 이름 | VPC |
 | --- | --- |
@@ -227,10 +227,10 @@ AZ별로 2개 생성
 
 생성된 2개의 테이블을 각각 아래와 같이 연결합니다.
 
-`생성된 라우팅 테이블 클릭 - 라우팅 - 라우팅 편집 - 라우팅 추가`
+생성된 라우팅 테이블을 선택한 뒤 **라우팅 > 라우팅 편집 > 라우팅 추가**를 클릭합니다.
 
 
-![10.png](/images/004-aws-3tier-architecture-10.png)
+![004-aws-3tier-architecture-10.png](/images/004-aws-3tier-architecture-10.png)
 
 <br />
 `koy-private-route-table-1a`
@@ -250,9 +250,9 @@ AZ별로 2개 생성
 
 **4-5. 라우팅 테이블 설정 - 서브넷 연결**
 
-`생성된 라우팅 테이블 클릭 - 서브넷 연결 - 명시적 서브넷 연결 - 서브넷 연결 편집`
+생성된 라우팅 테이블을 선택한 뒤 **서브넷 연결 > 명시적 서브넷 연결 > 서브넷 연결 편집**을 클릭합니다.
 
-![11.png](/images/004-aws-3tier-architecture-11.png)
+![004-aws-3tier-architecture-11.png](/images/004-aws-3tier-architecture-11.png)
 <br />
 `koy-private-route-table-1a`
 | 서브넷 연결 |
@@ -353,7 +353,7 @@ SG는 개별 리소스 단위로도 적용이 가능하나, 관리 효율성을 
 따라서 키 페어를 생성하면 인스턴스에 SSH로 안전하게 접속할 수 있습니다.
 <br />
 
-`EC2 > 키 페어 > 키 페어 생성`
+**EC2 > 키 페어 > 키 페어 생성**으로 이동합니다.
 
 | 이름 | 키 페어 유형 | 프라이빗 키 파일 형식 | 태그 |
 | --- | --- | --- | --- |
@@ -405,7 +405,7 @@ RDS란, AWS에서 제공하는 완전관리형 데이터베이스 서비스로 P
 | 네트워크 설정 - 퍼블릭 IP 자동 할당 | 활성화 | 활성화 |
 | 네트워크 설정 - 방화벽(보안 그룹) | 기존 보안 그룹 선택 | 기존 보안 그룹 선택 |
 | 네트워크 설정 - 일반 보안 그룹 | koy-web-sg | koy-web-sg |
-| 스토리지 구성 | 8GIB gp3 | 8GIB gp3 |
+| 스토리지 구성 | 8GiB gp3 | 8GiB gp3 |
 <br />
 
 **EC2 생성 - App Tier**
@@ -423,18 +423,18 @@ RDS란, AWS에서 제공하는 완전관리형 데이터베이스 서비스로 P
 | 네트워크 설정 - 퍼블릭 IP 자동 할당 | 비활성화 | 비활성화 |
 | 네트워크 설정 - 방화벽(보안 그룹) | 기존 보안 그룹 선택 | 기존 보안 그룹 선택 |
 | 네트워크 설정 - 일반 보안 그룹 | koy-app-sg | koy-app-sg |
-| 스토리지 구성 | 8GIB gp3 | 8GIB gp3 |
+| 스토리지 구성 | 8GiB gp3 | 8GiB gp3 |
 <br /><br />
 
 **7-3. RDS 생성**
 
 **RDS 생성 - DB 서브넷 그룹**
 
-DB 서브넷 그룹은 RDS 인스턴스가 배포될 서브넷의 집합을 정의하는 구성 요소입니다. 일반적으로 서로 다른 AZ의 Subnet 포함해 고가용성을 보장하도록 구성합니다.
+DB 서브넷 그룹은 RDS 인스턴스가 배포될 서브넷의 집합을 정의하는 구성 요소입니다. 일반적으로 서로 다른 AZ의 Subnet을 포함해 고가용성을 보장하도록 구성합니다.
 
-`RDS > 서브넷 그룹 > DB 서브넷 그룹 생성`
+**RDS > 서브넷 그룹 > DB 서브넷 그룹 생성**으로 이동합니다.
 
-![12.png](/images/004-aws-3tier-architecture-12.png)
+![004-aws-3tier-architecture-12.png](/images/004-aws-3tier-architecture-12.png)
 
 | 이름 | 설명 | VPC | 가용 영역 | 서브넷 |
 | --- | --- | --- | --- | --- |
@@ -448,7 +448,7 @@ koy-db-private-subnet-1b |
 
 데이터베이스 스펙은 단순 테스트 목적이기에 요금 최소화를 기준으로 진행합니다.
 
-`RDS > 데이터베이스 > 데이터베이스 생성` 
+**RDS > 데이터베이스 > 데이터베이스 생성**으로 이동합니다. 
 
 | 항목 | 값 |
 | --- | --- |
@@ -486,7 +486,7 @@ koy-db-private-subnet-1b |
 
 ## 테스트 및 검증
 
-구축한 AWS 3-Tier 아키텍처를 `Local(SSH) → Bastion → Web Tier → App Tier → DB Tier(PostgreSQL)` 순으로 접속하여 테스트하고 검증해보겠습니다.
+구축한 AWS 3-Tier 아키텍처를 **Local(SSH) → Bastion → Web Tier → App Tier → DB Tier(PostgreSQL)** 순으로 접속하여 테스트하고 검증해보겠습니다.
 <br />
 
 로컬의 키 페어(.pem)를 Web Tier로 복사하고, Web Tier → App Tier → DB Tier 순으로 SSH 접속하여 통신을 검증합니다.

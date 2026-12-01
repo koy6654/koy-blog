@@ -9,8 +9,8 @@ description: 'Kubernetes의 Ingress와 Nginx를 활용하여 로컬 환경에서
 
 이전 포스팅에서 Kubernetes의 개념과 기본 구조를 정리해보았고, 이번에는 이를 바탕으로 로컬 환경에서 Kubernetes 클러스터를 구성해보려고 합니다. 구성의 흐름은 아래와 같습니다.<br />
 <br />
-```
-Postman → Ingress Controller(NodePort) → Ingress → Service -> ClusterIP -> Pod
+```markdown
+Postman → Ingress Controller(NodePort) → Ingress → Service → ClusterIP → Pod
 ```
 <br />
 Postman을 통해 외부 트래픽을 생성합니다.<br />
@@ -24,7 +24,7 @@ ClusterIP는 클러스터 내부에서만 접근 가능한 서비스로, 이를 
 
 ## 디렉토리 구조
 
-```
+```markdown
 k8s
 ├── my-app
 │   ├── Dockerfile
@@ -310,7 +310,7 @@ job.batch/ingress-nginx-admission-patch    1/1           4s         3m39s
 ---
 
 
-# Ingress
+## Ingress
 
 Ingress는 클러스터 외부에서 내부로의 트래픽을 라우팅하는 클러스터 리소스로, Ingress Controller가 이를 기반으로 실제 트래픽을 처리합니다. 즉, Ingress Controller를 위한 연결 규칙 정의서라고 볼 수 있습니다.
 
@@ -337,7 +337,7 @@ spec:
                 number: 32100 # my-app 포트 잘 확인하기
 ```
 <br />
-my-app과 Ingress의 Namespace가 동일한지 확인하고 `ingress-my-app.yml`를 적용시킵니다.
+my-app과 Ingress의 Namespace가 동일한지 확인하고 `ingress-my-app.yml`을 적용시킵니다.
 ```bash
 kubectl apply -f /path/your/directory/ingress-my-app.yml
 ```
@@ -403,4 +403,4 @@ echo "Test done"
 
 결과를 확인해보면 각각의 Pod에서 50개의 Request를 정상적으로 처리한 것을 확인할 수 있습니다.
 
-![k8s-ingress.png](/images/003-kubernetes-local-ingress.png)
+![003-kubernetes-local-ingress.png](/images/003-kubernetes-local-ingress.png)

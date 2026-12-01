@@ -7,7 +7,7 @@ description: 'Node.js 환경에서 데코레이터 개념을 익히고 활용해
 
 # [Node.js] 데코레이터를 직접 만들고 활용해보기
 
-***Cron***을 활용한 ***Scheduler daemon***을 만들다보니 각 ***Job***에 ***try..catch*** 구문을 반복적으로 사용하게 되었습니다.<br />
+Cron을 활용한 **Scheduler daemon**을 만들다보니 각 Job에 `try..catch` 구문을 반복적으로 사용하게 되었습니다.<br />
 이로 인해 코드가 점점 중복되는 것이 보였고, 이를 개선할 방법을 고민하게 되었습니다.<br />
 해결책을 찾던 중, 데코레이터를 활용하면 코드 중복을 줄이고 예외 처리를 더 깔끔하게 처리할 수 있다는 것을 알게되어, 개념을 익히고 직접 적용해보았습니다.
 
@@ -130,7 +130,7 @@ class TestClass4 {
 ---
 
 ## Cron Job에서 데코레이터 활용
-개요에서 설명드렸던대로 ***handleCustomError*** 라는 메서드 데코레이터를 생성하여, ***Cron Job***에서 반복적으로 사용하던 ***try..catch*** 구문을 간소화시켜보겠습니다.<br />
+개요에서 설명드렸던대로 `handleCustomError` 라는 메서드 데코레이터를 생성하여, **Cron Job**에서 반복적으로 사용하던 `try..catch` 구문을 간소화시켜보겠습니다.<br />
 ```typescript
 // 메서드 데코레이터 정의
 export function handleCustomError() {
@@ -163,7 +163,7 @@ export class CronService {
 ```
 <br />
 결과를 다음과 같이 확인할 수 있습니다.
-```shell
+```bash
 Something wrong!
 Something wrong!
 Something wrong!

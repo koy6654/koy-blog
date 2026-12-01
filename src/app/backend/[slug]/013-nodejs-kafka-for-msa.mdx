@@ -22,7 +22,7 @@ Kafka는 LinkedIn에서 개발하고 Apache에서 관리하는 오픈소스 분�
 
 구조적으로 데이터를 생성하는 측(Producer)과 소비하는 측(Consumer) 사이의 의존성을 끊어내어, 시스템이 대용량 데이터를 실시간으로 막힘없이 소화할 수 있도록 합니다.
 
-즉, Kafka는 MSA 환경에서 `A 서비스`가 생성한 이벤트가 `B 서비스`로 자연스럽게 흘러가도록 중계하는 역할을 수행합니다.
+즉, Kafka는 MSA 환경에서 **A 서비스**가 생성한 이벤트가 **B 서비스**로 자연스럽게 흘러가도록 중계하는 역할을 수행합니다.
 
 ---
 
@@ -40,13 +40,13 @@ Kafka는 LinkedIn에서 개발하고 Apache에서 관리하는 오픈소스 분�
 
 #### Kafka 구성요소
 
-- **Producer**: 메시지를 생성하여 발송하는 주체로, 본 프로젝트의 `A 서비스`가 이에 해당합니다.
+- **Producer**: 메시지를 생성하여 발송하는 주체로, 본 프로젝트의 **A 서비스**가 이에 해당합니다.
 - **Zookeeper/KRaft**: 분산된 브로커들의 상태를 관리하고 리더 선출 등 클러스터 전체를 조율하는 관리자입니다.
 - **Kafka Cluster**: 고가용성을 위해 여러 대의 브로커(서버)가 모여 하나의 시스템처럼 동작하는 서버 집합입니다.
 - **Topic**: 메시지가 저장되는 논리적인 채널로, 파일 시스템의 폴더나 DB의 테이블과 같은 개념입니다.
 - **Partition**: 병렬 처리를 통한 성능 향상을 위해 하나의 Topic을 물리적으로 나눈 데이터 분산 단위입니다.
-- **Consumer Group**: 하나의 토픽 데이터를 안전하게 나누어 처리하기 위해 묶인 컨슈머들의 논리적 집합으로, 메시지를 구독하는 `B 서비스`를 의미합니다.
-- **Consumer**: 파티션에 쌓인 메시지를 가져와 실제로 처리하는 주체이며, 스케일 아웃된 `B 서비스의 각 인스턴스`를 의미합니다.
+- **Consumer Group**: 하나의 토픽 데이터를 안전하게 나누어 처리하기 위해 묶인 컨슈머들의 논리적 집합으로, 메시지를 구독하는 **B 서비스**를 의미합니다.
+- **Consumer**: 파티션에 쌓인 메시지를 가져와 실제로 처리하는 주체이며, 스케일 아웃된 **B 서비스의 각 인스턴스**를 의미합니다.
 
 ---
 
@@ -62,12 +62,12 @@ Kafka는 LinkedIn에서 개발하고 Apache에서 관리하는 오픈소스 분�
 - **Broker**: 3 (ISR 및 Quorum 최소 조건 충족)
 - **Broker Replication Factor**: 3 (브로커 수와 동일하게 설정하여 모든 브로커에 데이터를 복제하여 장애 대응)
 - **Topic**: N (도메인별 유연한 토픽 생성)
-- **Partition**: 3 (브로커 수의 N배수로 설정하여 데이터 균등 분산 및 처리 최적화)
-- **Consumer Group**: 2 (실제 서비스 수 만큼 설정, Chat & Payment Service)
+- **Partition**: 3 (브로커 수의 배수로 설정하여 데이터 균등 분산 및 처리 최적화)
+- **Consumer Group**: 2 (실제 서비스 수만큼 설정, Chat & Payment Service)
 - **Consumer**: 6 (각 Consumer Group 당 파티션 수만큼 스케일 아웃)
 <br />
 
-또한, 분산 환경에서의 완벽한 데이터 정합성을 보장하기 위해 `Transactional Outbox Pattern`을 채택했으며, 이를 구현하기 위해 인프라에 `Kafka Connect(Debezium)`를 사용했습니다.
+또한, 분산 환경에서의 완벽한 데이터 정합성을 보장하기 위해 **Transactional Outbox Pattern**을 채택했으며, 이를 구현하기 위해 인프라에 **Kafka Connect**(Debezium)를 사용했습니다.
 
 해당 아키텍처는 비즈니스 데이터와 이벤트를 하나의 트랜잭션으로 묶어 Outbox 테이블에 저장함으로써 원자성을 보장하고, 이후 Kafka Connect(Debezium)이 DB의 트랜잭션 로그(WAL)를 감지하여 비동기로 Kafka에 전송하는 방식입니다.
 
@@ -95,7 +95,7 @@ await db.transaction(async (conn) => {
 #### IaC 기반 인프라 및 DB 구현
 
 앞서 설계한 인프라 사양을 바탕으로, 실제 동작하는 환경을 Docker Compose로 구현해보겠습니다.<br />
-구현 순서는 [Kafka Cluster 설정] -> [DB 및 Outbox 테이블 구성] -> [Debezium Connector 설정] -> [Kafka Connect 설정] 순으로 진행됩니다.<br />
+구현 순서는 [Kafka Cluster 설정] → [DB 및 Outbox 테이블 구성] → [Debezium Connector 설정] → [Kafka Connect 설정] 순으로 진행됩니다.<br />
 (각 옵션 설명은 주석 참고)
 <br />
 
@@ -357,7 +357,7 @@ Debezium이 `kafka_outbox` 테이블을 감지하여 Kafka로 전송하는 규�
 
 **5. 컨테이너 실행 및 상태 확인**
 
-```shell
+```bash
 ❯ docker-compose up -d
 ❯ docker ps
 CONTAINER ID   IMAGE                         COMMAND                   CREATED       STATUS                 PORTS                                         NAMES
@@ -419,7 +419,7 @@ export class UserCreatedConsumer {
   }
 }
 ```
-```shell
+```bash
 # 출력 확인
 ============== [Consumer] Event Received ==============
 🔹 Topic: emotiontree.user.created
@@ -456,19 +456,19 @@ Kafka 환경 구축 과정에서 습득한 이론들을 메모장 형식으로 �
 **브로커 리더 (Controller)**
 
 - 대상: 브로커(Broker) 중 한 대
-- 역할: 클러스터의 `관리자`입니다.
+- 역할: 클러스터의 **관리자**입니다.
 - 설명: 모든 브로커 중 단 한 대만 선정됩니다. 브로커가 새로 추가되거나 죽었을 때 이를 감지하고, 아래 설명할 '파티션 리더'를 누구로 할지 결정하여 모든 브로커에게 지시하는 역할을 합니다. (KRaft 모드에서는 이 투표 과정이 매우 중요합니다.)
 
 **파티션 리더 (Partition Leader)**
 
 - 대상: 특정 파티션의 복제본(Replica) 중 하나
-- 역할: 실제 데이터의 `주인`입니다.
+- 역할: 실제 데이터의 **주인**입니다.
 - 상세: 우리가 토픽에 메시지를 쓰고(Produce) 읽을(Consume) 때 직접 통신하는 대상입니다. 하나의 파티션이 여러 브로커에 복제되어 저장될 때, 그중 '리더'로 지정된 단 한 곳만이 쓰기/읽기 요청을 처리합니다. 나머지 복제본(Follower)은 리더의 데이터를 복사만 해둡니다.
 
 **컨슈머 그룹 코디네이터 (Group Coordinator)**
 
 - 대상: 브로커 중 한 대
-- 역할: 컨슈머 그룹의 `반장`입니다.
+- 역할: 컨슈머 그룹의 **반장**입니다.
 - 상세: 컨슈머 그룹 내의 컨슈머들이 살아있는지 체크(Heartbeat)하고, 어떤 컨슈머가 어떤 파티션을 읽을지 할당(Rebalancing)해주는 브로커입니다. 각 컨슈머 그룹마다 담당 코디네이터 브로커가 지정됩니다.
 <br /><br />
 
@@ -505,13 +505,13 @@ Kafka 환경 구축 과정에서 습득한 이론들을 메모장 형식으로 �
 
 **2. 데이터 전송**
 
-- Producer가 데이터를 보내기 시작하고, Coordinator는 자기 장부(\_\_transaction_state)에 현재 트랜잭션의 진행 중 상태, 토픽, 파티션 목록을 적어둠
+- Producer가 데이터를 보내기 시작하고, Coordinator는 자기 장부(`__transaction_state`)에 현재 트랜잭션의 진행 중 상태, 토픽, 파티션 목록을 적어둠
 - Producer는 토픽에 메시지를 작성, Broker 디스크에 저장됨
 
 **3. 커밋 요청**
 
 - Producer는 Coordinator에게 데이터 전송 완료 및 커밋 요청을 전달
-- Coordinator는 자기 장부의 트랜잭션 상태에 PREPARE_COMMIT로 상태 값 변경 (이제 트랜잭션은 성공한 것으로 간주됨 - 브로커가 죽어도 재부팅하면 여기서부터 이어서 가능, 마치 PSQL WAL LOG와 같음)
+- Coordinator는 자기 장부의 트랜잭션 상태에 PREPARE_COMMIT으로 상태 값 변경 (이제 트랜잭션은 성공한 것으로 간주됨 - 브로커가 죽어도 재부팅하면 여기서부터 이어서 가능, 마치 PSQL WAL LOG와 같음)
 
 **4. 커밋 마커 찍기**
 

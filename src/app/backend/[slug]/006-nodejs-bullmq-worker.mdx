@@ -35,7 +35,7 @@ Job 을 등록하고 Redis에 저장하는 역할을 하며, 큐 이름 기반�
 #### 디렉토리 구조
 Job, Queue, Worker 를 하나의 모듈로 구현했습니다. Processor 로직은 Worker 메서드에 포함시켰습니다.
 
-```
+```markdown
 ├── common
 │   ├── common.repository.ts
 │   └── common.service.ts
@@ -64,7 +64,7 @@ Job, Queue, Worker 를 하나의 모듈로 구현했습니다. Processor 로직�
 
 아키텍처는 Queue 생성 → obliterate → Worker 생성 → Job 생성 순으로 다음과 같이 구현했습니다.
 
-Job , Worker 의 생성에는 Queue 객체가 필요하고, Worker 는 BullMQ 코드 구조 상 선언될 시 processor 와 listener 가 실행되기 때문입니다.
+Job, Worker 의 생성에는 Queue 객체가 필요하고, Worker 는 BullMQ 코드 구조 상 선언될 시 processor 와 listener 가 실행되기 때문입니다.
 
 ```tsx
 const bullMqWorkerQueues = await initQueues(redisClient);
@@ -79,12 +79,12 @@ await initJobs(pgUtil, bullMqWorkerQueues);
 
 #### 스케줄링 초기화 및 멱등성 보장
 
-위 구현 로직에서 **_obliterate_** 의 이유는 스케줄링 시간 초기화 때문입니다.
-예를 들어 \***_/5 _ \* \* \* \*\*** 같이 cron pattern으로 Job 을 생성했을때, 어플리케이션이 재부팅된다면 동일한 jobId에 대해 스케줄링 멱등성을 BullMq가 별도로 보장해주지 않습니다. 따라서 기존 스케줄링을 전부 제거하고 다시 스케줄링 하는 방식으로 맞다고 판단하여 **_obliterate_** 로 구현했습니다.
+위 구현 로직에서 `obliterate` 의 이유는 스케줄링 시간 초기화 때문입니다.
+예를 들어 `*/5 * * * *` 같이 cron pattern으로 Job 을 생성했을 때, 애플리케이션이 재부팅된다면 동일한 jobId에 대해 스케줄링 멱등성을 BullMQ가 별도로 보장해주지 않습니다. 따라서 기존 스케줄링을 전부 제거하고 다시 스케줄링하는 방식이 맞다고 판단하여 `obliterate` 로 구현했습니다.
 
-다만, 주의할 점은 내부 스케줄링 Job이 반드시 그날 그 시간에 돌아야한다는 전제가 없어야합니다. 다음날 그 시간에 돌아도 된다는 전제가 있을때 위와 같이 **_obliterate_** 를 사용한 스케줄링 초기화를 사용할 수 있습니다.
+다만, 주의할 점은 내부 스케줄링 Job이 반드시 그날 그 시간에 돌아야한다는 전제가 없어야합니다. 다음날 그 시간에 돌아도 된다는 전제가 있을 때 위와 같이 `obliterate` 를 사용한 스케줄링 초기화를 사용할 수 있습니다.
 
-또한, BullMQ를 주기적인 Job을 처리하는 내부 스케줄링 워커로 쓰지 않고 gRPC + 외부로 부터 Job 을 처리하는 아키텍처를 만들 시에도 **_obliterate_** 방식의 초기화는 옳지 않은 방법입니다.
+또한, BullMQ를 주기적인 Job을 처리하는 내부 스케줄링 워커로 쓰지 않고 gRPC + 외부로부터 Job 을 처리하는 아키텍처를 만들 시에도 `obliterate` 방식의 초기화는 옳지 않은 방법입니다.
 
 ```tsx
 const jobMessage = { jobId };
@@ -99,7 +99,7 @@ const jobOptions = getBullMqJobOptions({
 await this.queue.add(jobName, jobMessage, jobOptions);
 ```
 
-또한, DB 를 활용해 **_Processor_** 의 멱등성 다음과 같이 보장합니다.
+또한, DB 를 활용해 `Processor` 의 멱등성을 다음과 같이 보장합니다.
 
 ```tsx
 export async function isExecuteJobByIdempotency(
@@ -150,8 +150,8 @@ export async function isExecuteJobByIdempotency(
 ## BullMQ 에 대한 이모저모 (v4.6.0)
 
 #### BullMQ 내부 코드 구조 요약
-**_Job, Queue, Worker_** 코드는 Typescript 를 이용해 **_job.ts, queue.ts, worker.ts_** 클래스로 구현되어 있습니다.
-Redis 제어는 Typescript(scripts.ts) 와 Python(scripts.py) + Lua-script(, \*.lua) 를 통해 Redis를 제어합니다.
+**Job, Queue, Worker** 코드는 Typescript 를 이용해 `job.ts, queue.ts, worker.ts` 클래스로 구현되어 있습니다.
+Redis 제어는 Typescript(`scripts.ts`) 와 Python(`scripts.py`) + Lua-script(`*.lua`) 를 통해 Redis를 제어합니다.
 이 부분만 알고 있으면 BullMQ의 전체 코드 흐름을 빠르게 이해할 수 있습니다.
 <br />
 
@@ -172,16 +172,16 @@ BullMQ는 Redis에 다음과 같은 key들을 생성하여 job을 관리합니�
 <br />
 
 #### 중복등록방지
-생성 주기가 2초인 Job 과 처리가 10초 걸리는 Processor 가 있을때, Processor 가 처리 로직을 실행하는 동안 같은 jobId에 대해 Job 은 계속해서 쌓이지 않습니다.
+생성 주기가 2초인 Job 과 처리가 10초 걸리는 Processor 가 있을 때, Processor 가 처리 로직을 실행하는 동안 같은 jobId에 대해 Job 은 계속해서 쌓이지 않습니다.
 <br />
 
 #### drain vs obliterate
 공식문서에 둘의 자세한 차이가 표시되어 있지 않아 BullMQ Lua script를 직접 확인한 결과, 아래 suffix key 관련 데이터를 삭제한다는 차이점을 가집니다.
 
-**_drain_**
+`drain`
 → wait, paused, delayed, prioritized
 
-**_obliterate_**
+`obliterate`
 → wait, paused, delayed, prioritized, :lock, completed, paused, failed, events, delay, stalled-check, stalled, id, pc, meta, repeat, metrics:completed, metrics:completed:data, metrics:failed, metrics:failed:data
 <br />
 
@@ -238,7 +238,7 @@ Worker의 listener 예외 처리는 아래 로직을 통해 try..catch 로 감�
 
 ## 코드 참조
 
-위 내용을 토대로 설계한 BullMq 내부 스케줄링 워커입니다.
+위 내용을 토대로 설계한 BullMQ 내부 스케줄링 워커입니다.
 
 [코드 바로가기](https://github.com/koy6654/bullmq-worker)
 
