@@ -38,7 +38,7 @@ export function SideBar() {
                 return (
                   <li key={page}>
                     <Link href={endpoint} className={`sidebar-block ${isActive ? 'sidebar-is-active' : ''}`}>
-                      {uppercaseFirstLetter(page)}{' '}
+                      {page === PAGES.AI ? 'AI' : uppercaseFirstLetter(page)}{' '}
                       {pageCounts == null ? <span className="inline-block w-8" /> : <>({pageCounts[page]})</>}
                     </Link>
                   </li>

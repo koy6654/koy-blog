@@ -11,4 +11,5 @@ export const PAGES = {
   FRONTEND: 'frontend',
   BACKEND: 'backend',
   INFRA: 'infra',
+  AI: 'ai',
 } as const;

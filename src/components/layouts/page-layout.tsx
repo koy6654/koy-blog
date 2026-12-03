@@ -5,7 +5,7 @@ export function PostPreviewPageLayout({ children }: { children: React.ReactNode 
 export function MdxViewerPageLayout({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <main className="mx-auto flex flex-col p-10 sm:p-20">{children}</main>
+      <main className="mdx-body mx-auto flex flex-col p-10 sm:p-20">{children}</main>
     </div>
   );
 }

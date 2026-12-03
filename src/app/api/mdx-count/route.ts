@@ -11,6 +11,7 @@ export async function GET() {
       [PAGES.FRONTEND]: 0,
       [PAGES.BACKEND]: 0,
       [PAGES.INFRA]: 0,
+      [PAGES.AI]: 0,
     };
 
     pages.forEach((page) => {

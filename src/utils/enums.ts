@@ -27,4 +27,7 @@ export enum MdxFiles {
   KUBERNETES_DESCRIPTION = '002-kubernetes-description',
   KUBERNETES_LOCAL_INGRESS = '003-kubernetes-local-ingress',
   AWS_3TIER_ARCHITECTURE = '004-aws-3tier-architecture',
+
+  // AI
+  CLAUDECODE_VIBE_CODING = '001-claudecode-vibe-coding',
 }

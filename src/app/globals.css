@@ -100,3 +100,37 @@
   @apply text-violet-500 font-bold;
   @apply w-[110px];
 }
+
+/* 소제목(h4) 앞 간격 통일: 앞 요소 종류나 <br /> 개수와 관계없이 h4의 margin-top만 적용 */
+.mdx-body br:has(+ h4),
+.mdx-body br:has(+ br + h4),
+.mdx-body br:has(+ br + br + h4) {
+  display: none;
+}
+
+.mdx-body > :not(h2):not(br):has(+ h4),
+.mdx-body > :not(h2):not(br):has(+ br + h4),
+.mdx-body > :not(h2):not(br):has(+ br + br + h4),
+.mdx-body > :not(h2):not(br):has(+ br + br + br + h4) {
+  margin-bottom: 0 !important;
+}
+
+/* 구분선(---) 앞 간격 통일: 구분선 바로 앞의 <br />을 숨기고 앞 요소의 아래 여백을 없앰 */
+.mdx-body br:has(+ .mdx-hr),
+.mdx-body br:has(+ br + .mdx-hr),
+.mdx-body br:has(+ br + br + .mdx-hr) {
+  display: none;
+}
+
+.mdx-body > :not(br):has(+ .mdx-hr),
+.mdx-body > :not(br):has(+ br + .mdx-hr),
+.mdx-body > :not(br):has(+ br + br + .mdx-hr),
+.mdx-body > :not(br):has(+ br + br + br + .mdx-hr) {
+  margin-bottom: 0 !important;
+}
+
+/* 큰 섹션 제목(h2) 바로 아래 첫 소제목은 붙여서 표시 */
+.mdx-body h2 + h4,
+.mdx-body h2 + br + h4 {
+  margin-top: 0;
+}
